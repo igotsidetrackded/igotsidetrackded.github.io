@@ -21,8 +21,8 @@ export default defineConfig({
     "/bry-resume": "/resume",
   },
   integrations: [
-  	sitemap({
-    filter: (page) => !page.endsWith("/2027/"),
-  }),
+    sitemap({
+      filter: (page) => !page.endsWith("/2027/"),
+    }),
   ],
 });

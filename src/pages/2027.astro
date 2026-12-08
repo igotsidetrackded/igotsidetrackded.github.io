@@ -11,65 +11,185 @@ const categories = [
     id: "travel",
     title: "OBX, Wolfe Island & Mountain Getaways",
     items: [
-      { id: 1, title: "Host Melissa (+ Kiele), Casey & Chris (+ Lenny) at The Hut for a Shenandoah weekend away", desc: "Gather the crew in the mountains for big group dinners, porch hangs, and dog walks." },
-      { id: 2, title: "Book a spontaneous Blue Ridge or Eastern Shore weekend escape", desc: "Grab a last-minute cabin or waterfront stay for crisp air, good food, and zero agenda." },
-      { id: 3, title: "Catch a sunrise beach walk and a golden-hour cocktail stroll in the Outer Banks", desc: "Claim a quiet early-morning mile on the sand, then head back out at dusk with a thermos of cocktails or mocktails." },
-      { id: 4, title: "Disconnect for a long waterfront weekend on Wolfe Island", desc: "Take the ferry across the St. Lawrence for dockside mornings, porch reading, and zero screen time at the cottage." }
-    ]
+      {
+        id: 1,
+        title:
+          "Host Melissa (+ Kiele), Casey & Chris (+ Lenny) at The Hut for a Shenandoah weekend away",
+        desc: "Gather the crew in the mountains for big group dinners, porch hangs, and dog walks.",
+      },
+      {
+        id: 2,
+        title: "Book a spontaneous Blue Ridge or Eastern Shore weekend escape",
+        desc: "Grab a last-minute cabin or waterfront stay for crisp air, good food, and zero agenda.",
+      },
+      {
+        id: 3,
+        title:
+          "Catch a sunrise beach walk and a golden-hour cocktail stroll in the Outer Banks",
+        desc: "Claim a quiet early-morning mile on the sand, then head back out at dusk with a thermos of cocktails or mocktails.",
+      },
+      {
+        id: 4,
+        title: "Disconnect for a long waterfront weekend on Wolfe Island",
+        desc: "Take the ferry across the St. Lawrence for dockside mornings, porch reading, and zero screen time at the cottage.",
+      },
+    ],
   },
   {
     id: "dogs-outdoors",
     title: "Kingman Park, Dogs & Outdoors",
     items: [
-      { id: 5, title: "Take Teagan and Paco on 'sniffaris' to Congressional Cemetery or the National Arboretum once a week for at least 35 weeks of the year", desc: "Mix up weekday and weekend loops around two favorite neighborhood green spaces with both pups." },
-      { id: 6, title: "Do a Saturday morning stroll through Kingman Park & Capitol Hill", desc: "Walk the dogs past Lincoln Park, grab pastries and coffee near Eastern Market, and wander Capitol Hill side streets." },
-      { id: 7, title: "Hike a scenic ridge trail in Great Falls or Harpers Ferry with the dogs", desc: "Pack plenty of water and treats for Teagan and Paco and soak in the river overlooks." },
-      { id: 8, title: "Go to an indoor or outdoor yoga class or weekend mindfulness retreat", desc: "Roll out a mat in a favorite studio or under the trees, breathe deep, and trade city noise for a full reset." }
-    ]
+      {
+        id: 5,
+        title:
+          "Take Teagan and Paco on 'sniffaris' to Congressional Cemetery or the National Arboretum once a week for at least 35 weeks of the year",
+        desc: "Mix up weekday and weekend loops around two favorite neighborhood green spaces with both pups.",
+      },
+      {
+        id: 6,
+        title:
+          "Do a Saturday morning stroll through Kingman Park & Capitol Hill",
+        desc: "Walk the dogs past Lincoln Park, grab pastries and coffee near Eastern Market, and wander Capitol Hill side streets.",
+      },
+      {
+        id: 7,
+        title:
+          "Hike a scenic ridge trail in Great Falls or Harpers Ferry with the dogs",
+        desc: "Pack plenty of water and treats for Teagan and Paco and soak in the river overlooks.",
+      },
+      {
+        id: 8,
+        title:
+          "Go to an indoor or outdoor yoga class or weekend mindfulness retreat",
+        desc: "Roll out a mat in a favorite studio or under the trees, breathe deep, and trade city noise for a full reset.",
+      },
+    ],
   },
   {
     id: "dc-culture",
     title: "DC Culture, Sports & Live Shows",
     items: [
-      { id: 9, title: "See a live show at 9:30 Club, The Atlantis, or Arena Stage at least once a quarter", desc: "Make concerts, theater nights, or symphony dates a regular quarterly ritual all year." },
-      { id: 10, title: "Catch a DC Flight match during their inaugural 2027 season", desc: "Head down to The Anthem at The Wharf for a loud, high-energy Major League Volleyball night." },
-      { id: 11, title: "Spend a sunny matchday at Audi Field", desc: "Grab pre-game bites in Buzzard Point and cheer on the Washington Spirit or D.C. United." },
-      { id: 12, title: "Play tourist in D.C. with Addam for an art & architecture afternoon", desc: "Spend a Saturday at Glenstone, the Hirshhorn, or the Rubell Museum followed by a long, unhurried lunch." },
-      { id: 13, title: "Do a Saturday food & drink crawl along H Street or Union Market", desc: "Bounce between a couple of neighborhood spots for small plates, natural wine, or dessert." }
-    ]
+      {
+        id: 9,
+        title:
+          "See a live show at 9:30 Club, The Atlantis, or Arena Stage at least once a quarter",
+        desc: "Make concerts, theater nights, or symphony dates a regular quarterly ritual all year.",
+      },
+      {
+        id: 10,
+        title: "Catch a DC Flight match during their inaugural 2027 season",
+        desc: "Head down to The Anthem at The Wharf for a loud, high-energy Major League Volleyball night.",
+      },
+      {
+        id: 11,
+        title: "Spend a sunny matchday at Audi Field",
+        desc: "Grab pre-game bites in Buzzard Point and cheer on the Washington Spirit or D.C. United.",
+      },
+      {
+        id: 12,
+        title:
+          "Play tourist in D.C. with Addam for an art & architecture afternoon",
+        desc: "Spend a Saturday at Glenstone, the Hirshhorn, or the Rubell Museum followed by a long, unhurried lunch.",
+      },
+      {
+        id: 13,
+        title:
+          "Do a Saturday food & drink crawl along H Street or Union Market",
+        desc: "Bounce between a couple of neighborhood spots for small plates, natural wine, or dessert.",
+      },
+    ],
   },
   {
     id: "home-food",
     title: "Home, Garden & Cooking",
     items: [
-      { id: 14, title: "Spend a weekend clearing out unused stuff from the shed", desc: "Donate, recycle, or toss clutter so everything remaining actually has a place." },
-      { id: 15, title: "Go on an estate-sale or Eastern Market flea hunt with Addam for one great piece for the house", desc: "Grab morning coffee and hunt for a vintage gem, quirky art piece, or statement find together." },
-      { id: 16, title: "Tackle an ambitious weekend baking project from scratch", desc: "Spend a rainy Sunday mastering laminated croissants, focaccia art, or a multi-layer celebration bake." },
-      { id: 17, title: "Cook a multi-course vegetarian tasting dinner at home", desc: "Grab a seasonal haul from Eastern Market and plate a cozy, wine-paired feast for Addam or close friends." },
-      { id: 18, title: "Pull off a homemade pasta or dumpling night from scratch", desc: "Roll dough by hand, turn up a good playlist, and experiment with a brand-new vegetarian or seafood filling." },
-      { id: 19, title: "Propagate windowsill herb cuttings and gift them to friends", desc: "Keep fresh basil, rosemary, and mint thriving in the kitchen and pot extra cuttings to share." }
-    ]
+      {
+        id: 14,
+        title: "Spend a weekend clearing out unused stuff from the shed",
+        desc: "Donate, recycle, or toss clutter so everything remaining actually has a place.",
+      },
+      {
+        id: 15,
+        title:
+          "Go on an estate-sale or Eastern Market flea hunt with Addam for one great piece for the house",
+        desc: "Grab morning coffee and hunt for a vintage gem, quirky art piece, or statement find together.",
+      },
+      {
+        id: 16,
+        title: "Tackle an ambitious weekend baking project from scratch",
+        desc: "Spend a rainy Sunday mastering laminated croissants, focaccia art, or a multi-layer celebration bake.",
+      },
+      {
+        id: 17,
+        title: "Cook a multi-course vegetarian tasting dinner at home",
+        desc: "Grab a seasonal haul from Eastern Market and plate a cozy, wine-paired feast for Addam or close friends.",
+      },
+      {
+        id: 18,
+        title: "Pull off a homemade pasta or dumpling night from scratch",
+        desc: "Roll dough by hand, turn up a good playlist, and experiment with a brand-new vegetarian or seafood filling.",
+      },
+      {
+        id: 19,
+        title: "Propagate windowsill herb cuttings and gift them to friends",
+        desc: "Keep fresh basil, rosemary, and mint thriving in the kitchen and pot extra cuttings to share.",
+      },
+    ],
   },
   {
     id: "photo-analog",
     title: "Photography & Cozy Analog",
     items: [
-      { id: 20, title: "Shoot a full roll of 35mm film on a golden-hour Capitol Hill walk", desc: "Slow down with no screen previews—just architectural shadows, rowhouse details, and crisp natural light." },
-      { id: 21, title: "Print and frame a favorite photograph to hang at home", desc: "Take one meaningful shot off the hard drive, pick a mat and frame with Addam, and put it on the wall." },
-      { id: 22, title: "Catch the summer lotus bloom at Kenilworth Aquatic Gardens on an early-morning photo walk", desc: "Slip across the river from Kingman Park in July before the heat kicks in." },
-      { id: 23, title: "Lose a phone-free weekend inside a sweeping fantasy novel", desc: "Brew a pot of tea, curl up with the dogs, and sink into an epic story without checking notifications." },
-      { id: 24, title: "Finish a 1,000-piece puzzle on a dedicated zero-screen table", desc: "Put on records or rain sounds and chip away at a cozy puzzle over a slow winter weekend." }
-    ]
+      {
+        id: 20,
+        title:
+          "Shoot a full roll of 35mm film on a golden-hour Capitol Hill walk",
+        desc: "Slow down with no screen previews—just architectural shadows, rowhouse details, and crisp natural light.",
+      },
+      {
+        id: 21,
+        title: "Print and frame a favorite photograph to hang at home",
+        desc: "Take one meaningful shot off the hard drive, pick a mat and frame with Addam, and put it on the wall.",
+      },
+      {
+        id: 22,
+        title:
+          "Catch the summer lotus bloom at Kenilworth Aquatic Gardens on an early-morning photo walk",
+        desc: "Slip across the river from Kingman Park in July before the heat kicks in.",
+      },
+      {
+        id: 23,
+        title: "Lose a phone-free weekend inside a sweeping fantasy novel",
+        desc: "Brew a pot of tea, curl up with the dogs, and sink into an epic story without checking notifications.",
+      },
+      {
+        id: 24,
+        title: "Finish a 1,000-piece puzzle on a dedicated zero-screen table",
+        desc: "Put on records or rain sounds and chip away at a cozy puzzle over a slow winter weekend.",
+      },
+    ],
   },
   {
     id: "mahjong-tech",
     title: "Mahjong & Tech Side Quests",
     items: [
-      { id: 25, title: "Host or co-host a themed Thursday Tile Society Mahjong night", desc: "Break out silly trophies, themed snacks, and a lively American Mahjong bracket with the crew." },
-      { id: 26, title: "Teach a friend American Mahjong over Sunday afternoon drinks", desc: "Host a low-stakes 'Mahjong 101' table to initiate a new sub into the joy of the Charleston." },
-      { id: 27, title: "Build a goofy, hyper-specific app or mini-game just for fun", desc: "Vibe-code an absurdly niche tool—like a Teagan & Paco treat calculator or a Tile Society soundboard—with zero pressure." }
-    ]
-  }
+      {
+        id: 25,
+        title: "Host or co-host a themed Thursday Tile Society Mahjong night",
+        desc: "Break out silly trophies, themed snacks, and a lively American Mahjong bracket with the crew.",
+      },
+      {
+        id: 26,
+        title: "Teach a friend American Mahjong over Sunday afternoon drinks",
+        desc: "Host a low-stakes 'Mahjong 101' table to initiate a new sub into the joy of the Charleston.",
+      },
+      {
+        id: 27,
+        title: "Build a goofy, hyper-specific app or mini-game just for fun",
+        desc: "Vibe-code an absurdly niche tool—like a Teagan & Paco treat calculator or a Tile Society soundboard—with zero pressure.",
+      },
+    ],
+  },
 ];
 
 const totalItems = categories.reduce((sum, cat) => sum + cat.items.length, 0);
@@ -85,7 +205,9 @@ const totalItems = categories.reduce((sum, cat) => sum + cat.items.length, 0);
     <script is:inline>
       (() => {
         const stored = localStorage.getItem("theme");
-        const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+        const prefersDark = window.matchMedia(
+          "(prefers-color-scheme: dark)",
+        ).matches;
         if (stored === "dark" || (!stored && prefersDark)) {
           document.documentElement.classList.add("dark");
         } else {
@@ -196,11 +318,16 @@ const totalItems = categories.reduce((sum, cat) => sum + cat.items.length, 0);
         id="token-drawer"
         class="mb-8 hidden rounded-xl border border-zinc-200 bg-white p-4 shadow-sm dark:border-zinc-800 dark:bg-zinc-900"
       >
-        <label for="pat-input" class="block text-xs font-medium text-zinc-700 dark:text-zinc-300">
-          GitHub Fine-Grained Personal Access Token (Gists read/write scope only)
+        <label
+          for="pat-input"
+          class="block text-xs font-medium text-zinc-700 dark:text-zinc-300"
+        >
+          GitHub Fine-Grained Personal Access Token (Gists read/write scope
+          only)
         </label>
         <p class="mt-0.5 text-xs text-zinc-500 dark:text-zinc-400">
-          Defaults to <code class="font-mono">sessionStorage</code> (cleared when tab closes). Never committed to git.
+          Defaults to <code class="font-mono">sessionStorage</code> (cleared
+          when tab closes). Never committed to git.
         </p>
         <div class="mt-3 flex gap-2">
           <input
@@ -231,15 +358,23 @@ const totalItems = categories.reduce((sum, cat) => sum + cat.items.length, 0);
             type="checkbox"
             class="h-3.5 w-3.5 rounded border-zinc-300 text-emerald-600 focus:ring-emerald-500 dark:border-zinc-700 dark:bg-zinc-950"
           />
-          <span>Remember token in <code class="font-mono">localStorage</code> on this trusted device</span>
+          <span>
+            Remember token in <code class="font-mono">localStorage</code> on
+            this trusted device
+          </span>
         </label>
       </div>
 
       <!-- Overall Progress & Filter Bar -->
       <section class="mb-10 rounded-xl border border-zinc-200 bg-white p-5 shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
         <div class="flex items-center justify-between text-sm">
-          <span class="font-medium text-zinc-700 dark:text-zinc-300">Overall Progress</span>
-          <span id="overall-count" class="font-mono text-xs font-semibold text-emerald-600 dark:text-emerald-400">
+          <span class="font-medium text-zinc-700 dark:text-zinc-300">
+            Overall Progress
+          </span>
+          <span
+            id="overall-count"
+            class="font-mono text-xs font-semibold text-emerald-600 dark:text-emerald-400"
+          >
             0 / {totalItems} (0%)
           </span>
         </div>
@@ -357,7 +492,9 @@ const totalItems = categories.reduce((sum, cat) => sum + cat.items.length, 0);
       const iconMoon = document.getElementById("icon-moon")!;
       const tokenDrawer = document.getElementById("token-drawer")!;
       const patInput = document.getElementById("pat-input") as HTMLInputElement;
-      const persistTokenCb = document.getElementById("persist-token-cb") as HTMLInputElement;
+      const persistTokenCb = document.getElementById(
+        "persist-token-cb",
+      ) as HTMLInputElement;
       const saveTokenBtn = document.getElementById("save-token-btn")!;
       const cancelTokenBtn = document.getElementById("cancel-token-btn")!;
       const overallCount = document.getElementById("overall-count")!;
@@ -368,7 +505,10 @@ const totalItems = categories.reduce((sum, cat) => sum + cat.items.length, 0);
       function syncThemeUI() {
         const isDark = document.documentElement.classList.contains("dark");
         themeToggleBtn.setAttribute("aria-pressed", String(isDark));
-        themeToggleBtn.setAttribute("aria-label", isDark ? "Switch to light mode" : "Switch to dark mode");
+        themeToggleBtn.setAttribute(
+          "aria-label",
+          isDark ? "Switch to light mode" : "Switch to dark mode",
+        );
         iconSun.classList.toggle("hidden", !isDark);
         iconMoon.classList.toggle("hidden", isDark);
       }
@@ -380,7 +520,9 @@ const totalItems = categories.reduce((sum, cat) => sum + cat.items.length, 0);
       });
 
       function getToken(): string | null {
-        return sessionStorage.getItem(TOKEN_KEY) || localStorage.getItem(TOKEN_KEY);
+        return (
+          sessionStorage.getItem(TOKEN_KEY) || localStorage.getItem(TOKEN_KEY)
+        );
       }
 
       function clearToken() {
@@ -388,18 +530,24 @@ const totalItems = categories.reduce((sum, cat) => sum + cat.items.length, 0);
         localStorage.removeItem(TOKEN_KEY);
       }
 
-      function setStatus(state: "loading" | "synced" | "saving" | "error" | "unconfigured", text: string) {
+      function setStatus(
+        state: "loading" | "synced" | "saving" | "error" | "unconfigured",
+        text: string,
+      ) {
         syncLabel.textContent = text;
         syncDot.className = "h-2 w-2 rounded-full";
         if (state === "synced") syncDot.classList.add("bg-emerald-500");
-        else if (state === "saving" || state === "loading") syncDot.classList.add("bg-amber-400", "animate-pulse");
+        else if (state === "saving" || state === "loading")
+          syncDot.classList.add("bg-amber-400", "animate-pulse");
         else if (state === "error") syncDot.classList.add("bg-rose-500");
         else syncDot.classList.add("bg-zinc-400");
       }
 
       function updateAuthUI() {
         const hasToken = Boolean(getToken());
-        const checkboxes = document.querySelectorAll<HTMLInputElement>("[data-goal-checkbox]");
+        const checkboxes = document.querySelectorAll<HTMLInputElement>(
+          "[data-goal-checkbox]",
+        );
         checkboxes.forEach((cb) => {
           cb.disabled = !hasToken;
         });
@@ -429,14 +577,24 @@ const totalItems = categories.reduce((sum, cat) => sum + cat.items.length, 0);
             catTotals[catId].done += 1;
           }
 
-          const cb = row.querySelector<HTMLInputElement>("[data-goal-checkbox]")!;
+          const cb = row.querySelector<HTMLInputElement>(
+            "[data-goal-checkbox]",
+          )!;
           const title = row.querySelector<HTMLElement>(".goal-title")!;
           cb.checked = isDone;
 
           if (isDone) {
-            title.classList.add("line-through", "text-zinc-400", "dark:text-zinc-500");
+            title.classList.add(
+              "line-through",
+              "text-zinc-400",
+              "dark:text-zinc-500",
+            );
           } else {
-            title.classList.remove("line-through", "text-zinc-400", "dark:text-zinc-500");
+            title.classList.remove(
+              "line-through",
+              "text-zinc-400",
+              "dark:text-zinc-500",
+            );
           }
 
           const matchesFilter =
@@ -447,12 +605,18 @@ const totalItems = categories.reduce((sum, cat) => sum + cat.items.length, 0);
         });
 
         Object.entries(catTotals).forEach(([catId, counts]) => {
-          const badge = document.querySelector(`[data-cat-progress="${catId}"]`);
+          const badge = document.querySelector(
+            `[data-cat-progress="${catId}"]`,
+          );
           if (badge) badge.textContent = `${counts.done}/${counts.total}`;
 
-          const section = document.querySelector<HTMLElement>(`[data-category="${catId}"]`);
+          const section = document.querySelector<HTMLElement>(
+            `[data-category="${catId}"]`,
+          );
           if (section) {
-            const visibleRows = section.querySelectorAll(".goal-row:not(.hidden)").length;
+            const visibleRows = section.querySelectorAll(
+              ".goal-row:not(.hidden)",
+            ).length;
             section.classList.toggle("hidden", visibleRows === 0);
           }
         });
@@ -464,12 +628,15 @@ const totalItems = categories.reduce((sum, cat) => sum + cat.items.length, 0);
 
       async function fetchRemoteMap(): Promise<Record<string, boolean>> {
         const headers: Record<string, string> = {
-          Accept: "application/vnd.github+json"
+          Accept: "application/vnd.github+json",
         };
         const token = getToken();
         if (token) headers.Authorization = `Bearer ${token}`;
 
-        const res = await fetch(`https://api.github.com/gists/${GIST_ID}?t=${Date.now()}`, { headers });
+        const res = await fetch(
+          `https://api.github.com/gists/${GIST_ID}?t=${Date.now()}`,
+          { headers },
+        );
         if (!res.ok) throw new Error(`GitHub API ${res.status}`);
 
         const data = await res.json();
@@ -500,7 +667,8 @@ const totalItems = categories.reduce((sum, cat) => sum + cat.items.length, 0);
       async function flushSaveQueue() {
         if (isFlushing) return;
         const token = getToken();
-        if (!token || !GIST_ID || GIST_ID === "YOUR_GITHUB_GIST_ID_HERE") return;
+        if (!token || !GIST_ID || GIST_ID === "YOUR_GITHUB_GIST_ID_HERE")
+          return;
 
         isFlushing = true;
         setStatus("saving", "Saving...");
@@ -518,15 +686,15 @@ const totalItems = categories.reduce((sum, cat) => sum + cat.items.length, 0);
               headers: {
                 Accept: "application/vnd.github+json",
                 Authorization: `Bearer ${token}`,
-                "Content-Type": "application/json"
+                "Content-Type": "application/json",
               },
               body: JSON.stringify({
                 files: {
                   [GIST_FILENAME]: {
-                    content: JSON.stringify(merged, null, 2)
-                  }
-                }
-              })
+                    content: JSON.stringify(merged, null, 2),
+                  },
+                },
+              }),
             });
 
             if (!res.ok) {
@@ -547,15 +715,17 @@ const totalItems = categories.reduce((sum, cat) => sum + cat.items.length, 0);
       }
 
       // Event Listeners: Checkboxes
-      document.querySelectorAll<HTMLInputElement>("[data-goal-checkbox]").forEach((cb) => {
-        cb.addEventListener("change", () => {
-          const id = cb.dataset.goalCheckbox!;
-          completedMap[id] = cb.checked;
-          pendingDeltas[id] = cb.checked;
-          renderState();
-          flushSaveQueue();
+      document
+        .querySelectorAll<HTMLInputElement>("[data-goal-checkbox]")
+        .forEach((cb) => {
+          cb.addEventListener("change", () => {
+            const id = cb.dataset.goalCheckbox!;
+            completedMap[id] = cb.checked;
+            pendingDeltas[id] = cb.checked;
+            renderState();
+            flushSaveQueue();
+          });
         });
-      });
 
       // Event Listeners: Auth Drawer
       authBtn.addEventListener("click", () => {
@@ -589,19 +759,24 @@ const totalItems = categories.reduce((sum, cat) => sum + cat.items.length, 0);
       });
 
       // Event Listeners: Filter Tabs (with aria-pressed sync)
-      document.querySelectorAll<HTMLButtonElement>(".filter-btn").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          currentFilter = btn.dataset.filter as "all" | "remaining" | "completed";
-          document.querySelectorAll<HTMLButtonElement>(".filter-btn").forEach((b) => {
-            const isActive = b === btn;
-            b.setAttribute("aria-pressed", String(isActive));
-            b.className = isActive
-              ? "filter-btn rounded-md bg-zinc-900 px-2.5 py-1 text-xs font-medium text-white dark:bg-zinc-100 dark:text-zinc-900"
-              : "filter-btn rounded-md px-2.5 py-1 text-xs font-medium text-zinc-600 hover:bg-zinc-100 dark:text-zinc-400 dark:hover:bg-zinc-800";
+      document
+        .querySelectorAll<HTMLButtonElement>(".filter-btn")
+        .forEach((btn) => {
+          btn.addEventListener("click", () => {
+            currentFilter = btn.dataset.filter as
+              "all" | "remaining" | "completed";
+            document
+              .querySelectorAll<HTMLButtonElement>(".filter-btn")
+              .forEach((b) => {
+                const isActive = b === btn;
+                b.setAttribute("aria-pressed", String(isActive));
+                b.className = isActive
+                  ? "filter-btn rounded-md bg-zinc-900 px-2.5 py-1 text-xs font-medium text-white dark:bg-zinc-100 dark:text-zinc-900"
+                  : "filter-btn rounded-md px-2.5 py-1 text-xs font-medium text-zinc-600 hover:bg-zinc-100 dark:text-zinc-400 dark:hover:bg-zinc-800";
+              });
+            renderState();
           });
-          renderState();
         });
-      });
 
       // Initialize
       syncThemeUI();
