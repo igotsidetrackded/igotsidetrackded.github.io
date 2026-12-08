@@ -6,7 +6,21 @@ import Navbar from "../components/Navbar.astro";
 const GIST_ID = "23b1399578b246be147d4662d6ae6499";
 const GIST_FILENAME = "goals-2027.json";
 
-const categories = [
+interface GoalItem {
+  id: number;
+  title: string;
+  desc: string;
+  target?: number;
+  unit?: string;
+}
+
+interface Category {
+  id: string;
+  title: string;
+  items: GoalItem[];
+}
+
+const categories: Category[] = [
   {
     id: "travel",
     title: "OBX, Wolfe Island & Mountain Getaways",
@@ -44,6 +58,8 @@ const categories = [
         title:
           "Take Teagan and Paco on 'sniffaris' to Congressional Cemetery or the National Arboretum once a week for at least 35 weeks of the year",
         desc: "Mix up weekday and weekend loops around two favorite neighborhood green spaces with both pups.",
+        target: 35,
+        unit: "weeks",
       },
       {
         id: 6,
@@ -74,6 +90,8 @@ const categories = [
         title:
           "See a live show at 9:30 Club, The Atlantis, or Arena Stage at least once a quarter",
         desc: "Make concerts, theater nights, or symphony dates a regular quarterly ritual all year.",
+        target: 4,
+        unit: "quarters",
       },
       {
         id: 10,
@@ -437,31 +455,106 @@ const totalItems = categories.reduce((sum, cat) => sum + cat.items.length, 0);
                 <li
                   data-item-id={item.id}
                   data-cat-id={cat.id}
+                  data-target={item.target ?? 1}
                   class="goal-row group flex items-start gap-3.5 p-4 transition hover:bg-zinc-50/80 dark:hover:bg-zinc-800/40"
                 >
-                  <input
-                    type="checkbox"
-                    id={`goal-${item.id}`}
-                    data-goal-checkbox={item.id}
-                    disabled
-                    class="mt-1 h-4 w-4 cursor-pointer rounded border-zinc-300 text-emerald-600 focus:ring-emerald-500 disabled:cursor-default disabled:opacity-60 dark:border-zinc-700 dark:bg-zinc-950"
-                  />
-                  <label
-                    for={`goal-${item.id}`}
-                    class="flex-1 cursor-pointer select-none"
-                  >
-                    <div class="flex items-baseline gap-2">
-                      <span class="font-mono text-xs text-zinc-400">
-                        {String(item.id).padStart(2, "0")}.
+                  {item.target ? (
+                    <>
+                      <span
+                        data-step-badge={item.id}
+                        aria-hidden="true"
+                        class="mt-1 inline-flex h-4 w-4 shrink-0 items-center justify-center rounded border border-zinc-300 bg-zinc-50 text-white transition dark:border-zinc-700 dark:bg-zinc-950"
+                      >
+                        <svg
+                          class="hidden h-3 w-3"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="3"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        >
+                          <polyline points="20 6 9 17 4 12" />
+                        </svg>
                       </span>
-                      <span class="goal-title text-sm font-medium text-zinc-900 transition dark:text-zinc-100">
-                        {item.title}
-                      </span>
-                    </div>
-                    <p class="mt-1 pl-6 text-xs leading-relaxed text-zinc-500 dark:text-zinc-400">
-                      {item.desc}
-                    </p>
-                  </label>
+                      <div class="flex-1">
+                        <div class="flex items-baseline gap-2">
+                          <span class="font-mono text-xs text-zinc-400">
+                            {String(item.id).padStart(2, "0")}.
+                          </span>
+                          <span class="goal-title text-sm font-medium text-zinc-900 transition dark:text-zinc-100">
+                            {item.title}
+                          </span>
+                        </div>
+                        <p class="mt-1 pl-6 text-xs leading-relaxed text-zinc-500 dark:text-zinc-400">
+                          {item.desc}
+                        </p>
+                        <div class="mt-2.5 flex items-center gap-3 pl-6">
+                          <div class="h-1.5 flex-1 overflow-hidden rounded-full bg-zinc-100 dark:bg-zinc-800">
+                            <div
+                              data-item-bar={item.id}
+                              class="h-full rounded-full bg-emerald-500 transition-all duration-300"
+                              style="width: 0%"
+                            ></div>
+                          </div>
+                          <div class="inline-flex items-center gap-1 rounded-lg border border-zinc-200 bg-zinc-50 p-0.5 dark:border-zinc-700 dark:bg-zinc-950">
+                            <button
+                              type="button"
+                              data-step-btn={item.id}
+                              data-step-delta="-1"
+                              aria-label={`Decrease ${item.unit || "count"} for item ${item.id}`}
+                              disabled
+                              class="inline-flex h-5 w-5 items-center justify-center rounded text-xs font-semibold text-zinc-600 transition hover:bg-zinc-200 disabled:cursor-default disabled:opacity-40 disabled:hover:bg-transparent dark:text-zinc-300 dark:hover:bg-zinc-800"
+                            >
+                              −
+                            </button>
+                            <span
+                              data-step-count={item.id}
+                              class="min-w-[3.25rem] text-center font-mono text-xs font-medium text-zinc-700 dark:text-zinc-300"
+                            >
+                              0 / {item.target}
+                            </span>
+                            <button
+                              type="button"
+                              data-step-btn={item.id}
+                              data-step-delta="1"
+                              aria-label={`Increase ${item.unit || "count"} for item ${item.id}`}
+                              disabled
+                              class="inline-flex h-5 w-5 items-center justify-center rounded text-xs font-semibold text-zinc-600 transition hover:bg-zinc-200 disabled:cursor-default disabled:opacity-40 disabled:hover:bg-transparent dark:text-zinc-300 dark:hover:bg-zinc-800"
+                            >
+                              +
+                            </button>
+                          </div>
+                        </div>
+                      </div>
+                    </>
+                  ) : (
+                    <>
+                      <input
+                        type="checkbox"
+                        id={`goal-${item.id}`}
+                        data-goal-checkbox={item.id}
+                        disabled
+                        class="mt-1 h-4 w-4 cursor-pointer rounded border-zinc-300 text-emerald-600 focus:ring-emerald-500 disabled:cursor-default disabled:opacity-60 dark:border-zinc-700 dark:bg-zinc-950"
+                      />
+                      <label
+                        for={`goal-${item.id}`}
+                        class="flex-1 cursor-pointer select-none"
+                      >
+                        <div class="flex items-baseline gap-2">
+                          <span class="font-mono text-xs text-zinc-400">
+                            {String(item.id).padStart(2, "0")}.
+                          </span>
+                          <span class="goal-title text-sm font-medium text-zinc-900 transition dark:text-zinc-100">
+                            {item.title}
+                          </span>
+                        </div>
+                        <p class="mt-1 pl-6 text-xs leading-relaxed text-zinc-500 dark:text-zinc-400">
+                          {item.desc}
+                        </p>
+                      </label>
+                    </>
+                  )}
                 </li>
               ))}
             </ul>
@@ -477,9 +570,11 @@ const totalItems = categories.reduce((sum, cat) => sum + cat.items.length, 0);
       const TOTAL_ITEMS = Number(app.dataset.total || 27);
       const TOKEN_KEY = "goals_2027_github_pat";
 
+      type ProgressValue = boolean | number;
+
       // State & Serialized Save Queue
-      let completedMap: Record<string, boolean> = {};
-      let pendingDeltas: Record<string, boolean> = {};
+      let completedMap: Record<string, ProgressValue> = {};
+      let pendingDeltas: Record<string, ProgressValue> = {};
       let isFlushing = false;
       let currentFilter: "all" | "remaining" | "completed" = "all";
 
@@ -543,6 +638,42 @@ const totalItems = categories.reduce((sum, cat) => sum + cat.items.length, 0);
         else syncDot.classList.add("bg-zinc-400");
       }
 
+      function getItemProgress(
+        id: string,
+        target: number,
+      ): { count: number; isDone: boolean; credit: number } {
+        const raw = completedMap[id];
+        if (target <= 1) {
+          const isDone = Boolean(raw);
+          return { count: isDone ? 1 : 0, isDone, credit: isDone ? 1 : 0 };
+        }
+        let count = 0;
+        if (typeof raw === "number" && Number.isFinite(raw)) {
+          count = Math.max(0, Math.floor(raw));
+        } else if (raw === true) {
+          count = target;
+        }
+        return {
+          count,
+          isDone: count >= target,
+          credit: Math.min(count, target) / target,
+        };
+      }
+
+      function syncStepButtonsDisabled() {
+        const hasToken = Boolean(getToken());
+        document
+          .querySelectorAll<HTMLButtonElement>("[data-step-btn]")
+          .forEach((btn) => {
+            const id = btn.dataset.stepBtn!;
+            const delta = Number(btn.dataset.stepDelta || 0);
+            const row = btn.closest<HTMLLIElement>(".goal-row");
+            const target = Number(row?.dataset.target || 1);
+            const { count } = getItemProgress(id, target);
+            btn.disabled = !hasToken || (delta < 0 && count <= 0);
+          });
+      }
+
       function updateAuthUI() {
         const hasToken = Boolean(getToken());
         const checkboxes = document.querySelectorAll<HTMLInputElement>(
@@ -551,6 +682,7 @@ const totalItems = categories.reduce((sum, cat) => sum + cat.items.length, 0);
         checkboxes.forEach((cb) => {
           cb.disabled = !hasToken;
         });
+        syncStepButtonsDisabled();
 
         if (hasToken) {
           authBtn.textContent = "Lock (Sign Out)";
@@ -563,25 +695,62 @@ const totalItems = categories.reduce((sum, cat) => sum + cat.items.length, 0);
 
       function renderState() {
         let completedTotal = 0;
-        const catTotals: Record<string, { done: number; total: number }> = {};
+        let creditTotal = 0;
+        const catTotals: Record<
+          string,
+          { done: number; credit: number; total: number }
+        > = {};
 
         document.querySelectorAll<HTMLLIElement>(".goal-row").forEach((row) => {
           const id = row.dataset.itemId!;
           const catId = row.dataset.catId!;
-          const isDone = Boolean(completedMap[id]);
+          const target = Number(row.dataset.target || 1);
+          const { count, isDone, credit } = getItemProgress(id, target);
 
-          if (!catTotals[catId]) catTotals[catId] = { done: 0, total: 0 };
+          if (!catTotals[catId]) {
+            catTotals[catId] = { done: 0, credit: 0, total: 0 };
+          }
           catTotals[catId].total += 1;
+          catTotals[catId].credit += credit;
+          creditTotal += credit;
           if (isDone) {
             completedTotal += 1;
             catTotals[catId].done += 1;
           }
 
-          const cb = row.querySelector<HTMLInputElement>(
-            "[data-goal-checkbox]",
-          )!;
           const title = row.querySelector<HTMLElement>(".goal-title")!;
-          cb.checked = isDone;
+          if (target > 1) {
+            const countLabel = row.querySelector<HTMLElement>(
+              `[data-step-count="${id}"]`,
+            );
+            const bar = row.querySelector<HTMLElement>(
+              `[data-item-bar="${id}"]`,
+            );
+            const badge = row.querySelector<HTMLElement>(
+              `[data-step-badge="${id}"]`,
+            );
+            const checkIcon = badge?.querySelector("svg");
+
+            if (countLabel) countLabel.textContent = `${count} / ${target}`;
+            if (bar) {
+              const itemPct = Math.min(100, Math.round((count / target) * 100));
+              bar.style.width = `${itemPct}%`;
+            }
+            if (badge && checkIcon) {
+              badge.classList.toggle("bg-emerald-600", isDone);
+              badge.classList.toggle("border-emerald-600", isDone);
+              badge.classList.toggle("dark:bg-emerald-600", isDone);
+              badge.classList.toggle("dark:border-emerald-600", isDone);
+              badge.classList.toggle("bg-zinc-50", !isDone);
+              badge.classList.toggle("dark:bg-zinc-950", !isDone);
+              checkIcon.classList.toggle("hidden", !isDone);
+            }
+          } else {
+            const cb = row.querySelector<HTMLInputElement>(
+              "[data-goal-checkbox]",
+            );
+            if (cb) cb.checked = isDone;
+          }
 
           if (isDone) {
             title.classList.add(
@@ -604,11 +773,19 @@ const totalItems = categories.reduce((sum, cat) => sum + cat.items.length, 0);
           row.classList.toggle("hidden", !matchesFilter);
         });
 
+        syncStepButtonsDisabled();
+
         Object.entries(catTotals).forEach(([catId, counts]) => {
           const badge = document.querySelector(
             `[data-cat-progress="${catId}"]`,
           );
-          if (badge) badge.textContent = `${counts.done}/${counts.total}`;
+          if (badge) {
+            const hasPartial = Math.abs(counts.credit - counts.done) > 0.001;
+            const catPct = Math.round((counts.credit / counts.total) * 100);
+            badge.textContent = hasPartial
+              ? `${counts.done}/${counts.total} (${catPct}%)`
+              : `${counts.done}/${counts.total}`;
+          }
 
           const section = document.querySelector<HTMLElement>(
             `[data-category="${catId}"]`,
@@ -621,12 +798,16 @@ const totalItems = categories.reduce((sum, cat) => sum + cat.items.length, 0);
           }
         });
 
-        const pct = Math.round((completedTotal / TOTAL_ITEMS) * 100);
-        overallCount.textContent = `${completedTotal} / ${TOTAL_ITEMS} (${pct}%)`;
+        const pct = Math.round((creditTotal / TOTAL_ITEMS) * 100);
+        const hasPartialTotal = Math.abs(creditTotal - completedTotal) > 0.001;
+        overallCount.textContent = hasPartialTotal
+          ? `${completedTotal} / ${TOTAL_ITEMS} done (${pct}%)`
+          : `${completedTotal} / ${TOTAL_ITEMS} (${pct}%)`;
+        overallCount.title = `${creditTotal.toFixed(2)} / ${TOTAL_ITEMS} total points`;
         overallBar.style.width = `${pct}%`;
       }
 
-      async function fetchRemoteMap(): Promise<Record<string, boolean>> {
+      async function fetchRemoteMap(): Promise<Record<string, ProgressValue>> {
         const headers: Record<string, string> = {
           Accept: "application/vnd.github+json",
         };
@@ -714,7 +895,7 @@ const totalItems = categories.reduce((sum, cat) => sum + cat.items.length, 0);
         }
       }
 
-      // Event Listeners: Checkboxes
+      // Event Listeners: Checkboxes & Steppers
       document
         .querySelectorAll<HTMLInputElement>("[data-goal-checkbox]")
         .forEach((cb) => {
@@ -722,6 +903,25 @@ const totalItems = categories.reduce((sum, cat) => sum + cat.items.length, 0);
             const id = cb.dataset.goalCheckbox!;
             completedMap[id] = cb.checked;
             pendingDeltas[id] = cb.checked;
+            renderState();
+            flushSaveQueue();
+          });
+        });
+
+      document
+        .querySelectorAll<HTMLButtonElement>("[data-step-btn]")
+        .forEach((btn) => {
+          btn.addEventListener("click", () => {
+            if (!getToken()) return;
+            const id = btn.dataset.stepBtn!;
+            const delta = Number(btn.dataset.stepDelta || 0);
+            const row = btn.closest<HTMLLIElement>(".goal-row");
+            const target = Number(row?.dataset.target || 1);
+            const { count } = getItemProgress(id, target);
+            const nextCount = Math.max(0, count + delta);
+            if (nextCount === count) return;
+            completedMap[id] = nextCount;
+            pendingDeltas[id] = nextCount;
             renderState();
             flushSaveQueue();
           });
