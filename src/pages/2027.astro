@@ -8,66 +8,66 @@ const GIST_FILENAME = "goals-2027.json";
 
 const categories = [
   {
-    id: "creative",
-    title: "Creative & Side Projects",
-    items: [
-      { id: 1, title: "Publish three new photo essays on schauermayhew.com", desc: "Architectural walks around Capitol Hill, moody winter light, or coastal summer shots." },
-      { id: 2, title: "Release a v2 feature for the Thursday Tile Society Charleston Trainer", desc: "Timed speed-rounds, statistics tracking, or a hard-mode simulated wall on Astro." },
-      { id: 3, title: "Build a personal photo archive & backup pipeline", desc: "Automate a local/cloud workflow on the new M5 MacBook Air to organize and back up RAW/JPEG shoots." },
-      { id: 4, title: "Print and frame four of your favorite photographs", desc: "Take work off the screen and hang a small curated series in the house or office." },
-      { id: 5, title: "Contribute to or release one small open-source utility", desc: "Build a tiny CLI tool, Astro component, or MCP server snippet purely for fun." }
-    ]
-  },
-  {
     id: "travel",
-    title: "Travel, Outdoors & Dog Adventures",
+    title: "OBX, Wolfe Island & Mountain Getaways",
     items: [
-      { id: 6, title: "Spend a long weekend at the family cottage on Wolfe Island", desc: "Ferry-ride pacing, waterfront mornings, and zero screen time on the St. Lawrence." },
-      { id: 7, title: "Plan one memorable group outing or feast for the August Outer Banks week", desc: "Take ownership of a Manteo day-trip itinerary, sunset beach bonfire, or group cookout night." },
-      { id: 8, title: "Take a spontaneous Shenandoah or Blue Ridge cabin weekend", desc: "Book a last-minute fall foliage or snowy mid-winter cabin stay within two hours of D.C." },
-      { id: 9, title: "Hit six new hiking trails across Maryland, Virginia, or West Virginia", desc: "Mix day-hikes in Shenandoah, Great Falls, Catoctin, or Harpers Ferry with Teagan and Paco." },
-      { id: 10, title: "Plan a seasonal 'sniffari' or off-leash adventure day for Teagan and Paco", desc: "Explore a Sniffspot private acre, dog-friendly vineyard patio, or waterfront trail in Annapolis." },
-      { id: 11, title: "Do a 'tourist in D.C.' museum & architecture day with Addam", desc: "Spend a Saturday hitting the Hirshhorn, Rubell Museum, or Glenstone followed by a long lunch." }
+      { id: 1, title: "Host Melissa (+ Kiele), Casey & Chris (+ Lenny) at The Hut for a Shenandoah weekend away", desc: "Gather the crew in the mountains for big group dinners, porch hangs, and dog walks." },
+      { id: 2, title: "Book a spontaneous Blue Ridge or Eastern Shore weekend escape", desc: "Grab a last-minute cabin or waterfront stay for crisp air, good food, and zero agenda." },
+      { id: 3, title: "Catch a sunrise beach walk and a golden-hour cocktail stroll in the Outer Banks", desc: "Claim a quiet early-morning mile on the sand, then head back out at dusk with a thermos of cocktails or mocktails." },
+      { id: 4, title: "Disconnect for a long waterfront weekend on Wolfe Island", desc: "Take the ferry across the St. Lawrence for dockside mornings, porch reading, and zero screen time at the cottage." }
     ]
   },
   {
-    id: "culture",
-    title: "Sports, Culture & Social",
+    id: "dogs-outdoors",
+    title: "Kingman Park, Dogs & Outdoors",
     items: [
-      { id: 12, title: "Catch a DC Flight match during their inaugural 2027 season", desc: "Head down to The Anthem at The Wharf for a Major League Volleyball match." },
-      { id: 13, title: "Get to Audi Field for at least one D.C. United and/or Washington Spirit match", desc: "Make a full matchday out of it in Buzzard Point." },
-      { id: 14, title: "Get tickets to a local theater performance, symphony, or live show", desc: "Plan a night out at Arena Stage, the Kennedy Center, The Atlantis, or 9:30 Club." },
-      { id: 15, title: "Host a Thursday Tile Society seasonal tournament or themed night", desc: "Put together a bracket, silly trophies, and themed snacks for the crew." },
-      { id: 16, title: "Teach one new friend how to play American Mahjong", desc: "Host a low-stakes Sunday afternoon 'Mahjong 101' session to expand the sub roster." },
-      { id: 17, title: "Schedule a quarterly 'no-agenda' dinner with close friends", desc: "Put four dates on the calendar in January so busy weeks don't eat up catch-up time." }
+      { id: 5, title: "Take Teagan and Paco on 'sniffaris' to Congressional Cemetery or the National Arboretum once a week for at least 35 weeks of the year", desc: "Mix up weekday and weekend loops around two favorite neighborhood green spaces with both pups." },
+      { id: 6, title: "Do a Saturday morning stroll through Kingman Park & Capitol Hill", desc: "Walk the dogs past Lincoln Park, grab pastries and coffee near Eastern Market, and wander Capitol Hill side streets." },
+      { id: 7, title: "Hike a scenic ridge trail in Great Falls or Harpers Ferry with the dogs", desc: "Pack plenty of water and treats for Teagan and Paco and soak in the river overlooks." },
+      { id: 8, title: "Go to an indoor or outdoor yoga class or weekend mindfulness retreat", desc: "Roll out a mat in a favorite studio or under the trees, breathe deep, and trade city noise for a full reset." }
     ]
   },
   {
-    id: "home",
-    title: "Home, Garden & Analog Projects",
+    id: "dc-culture",
+    title: "DC Culture, Sports & Live Shows",
     items: [
-      { id: 18, title: "Spend a weekend clearing out unused stuff from the shed", desc: "Donate, recycle, or toss clutter so everything remaining actually has a place." },
-      { id: 19, title: "Tackle one interior refresh or gallery-wall project with Addam", desc: "Pick one room or hallway in the house that hasn't gotten full attention yet and finish it." },
-      { id: 20, title: "Start a dedicated windowsill kitchen herb garden (and propagate three plants)", desc: "Keep fresh basil, rosemary, thyme, and mint going indoors, and pot three cuttings to gift." },
-      { id: 21, title: "Host a backyard Virginia wine & small-plates evening", desc: "Pair Walsh Family, Muse, or Stinson bottles with a vegetarian/pescatarian grazing board." },
-      { id: 22, title: "Complete a 'zero-screen' 1,000-piece puzzle project", desc: "Set up a dedicated puzzle table for a cozy winter weekend or rainy stretch." }
+      { id: 9, title: "See a live show at 9:30 Club, The Atlantis, or Arena Stage at least once a quarter", desc: "Make concerts, theater nights, or symphony dates a regular quarterly ritual all year." },
+      { id: 10, title: "Catch a DC Flight match during their inaugural 2027 season", desc: "Head down to The Anthem at The Wharf for a loud, high-energy Major League Volleyball night." },
+      { id: 11, title: "Spend a sunny matchday at Audi Field", desc: "Grab pre-game bites in Buzzard Point and cheer on the Washington Spirit or D.C. United." },
+      { id: 12, title: "Play tourist in D.C. with Addam for an art & architecture afternoon", desc: "Spend a Saturday at Glenstone, the Hirshhorn, or the Rubell Museum followed by a long, unhurried lunch." },
+      { id: 13, title: "Do a Saturday food & drink crawl along H Street or Union Market", desc: "Bounce between a couple of neighborhood spots for small plates, natural wine, or dessert." }
     ]
   },
   {
-    id: "rhythm",
-    title: "Health, Commute & Personal Rhythm",
+    id: "home-food",
+    title: "Home, Garden & Cooking",
     items: [
-      { id: 23, title: "Turn your Rosslyn Metro commute into a signature 4-day-a-week ritual", desc: "Dedicated audiobook/podcast blocks, reading, or walking a stop early in good weather." },
-      { id: 24, title: "Lock in a 3x/week workout routine at the Rosslyn office gym", desc: "Build a sustainable strength or cardio habit around the new in-office schedule." },
-      { id: 25, title: "Set up your new M5 MacBook Air with a clean, declarative dotfiles setup", desc: "Make migrating in January a satisfying weekend ritual with automated Homebrew/Astro scripts." }
+      { id: 14, title: "Spend a weekend clearing out unused stuff from the shed", desc: "Donate, recycle, or toss clutter so everything remaining actually has a place." },
+      { id: 15, title: "Go on an estate-sale or Eastern Market flea hunt with Addam for one great piece for the house", desc: "Grab morning coffee and hunt for a vintage gem, quirky art piece, or statement find together." },
+      { id: 16, title: "Tackle an ambitious weekend baking project from scratch", desc: "Spend a rainy Sunday mastering laminated croissants, focaccia art, or a multi-layer celebration bake." },
+      { id: 17, title: "Cook a multi-course vegetarian tasting dinner at home", desc: "Grab a seasonal haul from Eastern Market and plate a cozy, wine-paired feast for Addam or close friends." },
+      { id: 18, title: "Pull off a homemade pasta or dumpling night from scratch", desc: "Roll dough by hand, turn up a good playlist, and experiment with a brand-new vegetarian or seafood filling." },
+      { id: 19, title: "Propagate windowsill herb cuttings and gift them to friends", desc: "Keep fresh basil, rosemary, and mint thriving in the kitchen and pot extra cuttings to share." }
     ]
   },
   {
-    id: "career",
-    title: "Career (Focused & High-Leverage)",
+    id: "photo-analog",
+    title: "Photography & Cozy Analog",
     items: [
-      { id: 26, title: "Ship your first Applied AI platform milestone at Graham Holdings within 90 days", desc: "Establish early momentum and credibility with the new team without burning out." },
-      { id: 27, title: "Protect a hard 'end-of-commute' boundary", desc: "Leave work at Rosslyn when stepping off the Metro so evenings and weekends stay yours." }
+      { id: 20, title: "Shoot a full roll of 35mm film on a golden-hour Capitol Hill walk", desc: "Slow down with no screen previews—just architectural shadows, rowhouse details, and crisp natural light." },
+      { id: 21, title: "Print and frame a favorite photograph to hang at home", desc: "Take one meaningful shot off the hard drive, pick a mat and frame with Addam, and put it on the wall." },
+      { id: 22, title: "Catch the summer lotus bloom at Kenilworth Aquatic Gardens on an early-morning photo walk", desc: "Slip across the river from Kingman Park in July before the heat kicks in." },
+      { id: 23, title: "Lose a phone-free weekend inside a sweeping fantasy novel", desc: "Brew a pot of tea, curl up with the dogs, and sink into an epic story without checking notifications." },
+      { id: 24, title: "Finish a 1,000-piece puzzle on a dedicated zero-screen table", desc: "Put on records or rain sounds and chip away at a cozy puzzle over a slow winter weekend." }
+    ]
+  },
+  {
+    id: "mahjong-tech",
+    title: "Mahjong & Tech Side Quests",
+    items: [
+      { id: 25, title: "Host or co-host a themed Thursday Tile Society Mahjong night", desc: "Break out silly trophies, themed snacks, and a lively American Mahjong bracket with the crew." },
+      { id: 26, title: "Teach a friend American Mahjong over Sunday afternoon drinks", desc: "Host a low-stakes 'Mahjong 101' table to initiate a new sub into the joy of the Charleston." },
+      { id: 27, title: "Build a goofy, hyper-specific app or mini-game just for fun", desc: "Vibe-code an absurdly niche tool—like a Teagan & Paco treat calculator or a Tile Society soundboard—with zero pressure." }
     ]
   }
 ];
