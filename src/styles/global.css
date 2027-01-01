@@ -1,2 +1,28 @@
 @import "tailwindcss";
 @custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  /* Deep navy surfaces anchored to the logo's charcoal trail (#242430) */
+  --color-navy-950: #14161f;
+  --color-navy-900: #1c1f2b;
+  --color-navy-800: #2b3040;
+  --color-navy-700: #3d4459;
+
+  /* Warm cream & neutral ink anchored to the logo background (#f4f0e4) */
+  --color-cream: #f4f0e4;
+  --color-cream-muted: #d2cec2;
+  --color-cream-soft: #faf7f0;
+
+  /* Logo coral / terracotta (#e46048) */
+  --color-coral-300: #f08d7b;
+  --color-coral-400: #e9715b;
+  --color-coral-500: #e46048;
+  --color-coral-600: #b5402b;
+
+  /* Logo teal (#30606c, lifted for AA contrast on dark surfaces) */
+  --color-teal-400: #5c9aa8;
+  --color-teal-500: #30606c;
+
+  /* Logo amber / mustard (#e4a83c) */
+  --color-amber-logo: #e4a83c;
+}

@@ -13,7 +13,7 @@ const navLinks = [
   <button
     id="menu-btn"
     type="button"
-    class="p-3 rounded-full bg-slate-900/80 border border-slate-800 text-slate-300 hover:text-white hover:border-slate-700 transition backdrop-blur-md shadow-lg flex items-center justify-center focus:outline-none focus:ring-2 focus:ring-sky-400"
+    class="p-3 rounded-full bg-navy-900/85 border border-navy-800 text-cream-muted hover:text-cream hover:border-navy-700 transition backdrop-blur-md shadow-lg flex items-center justify-center focus:outline-none focus:ring-2 focus:ring-coral-400"
     aria-label="Toggle Navigation"
     aria-expanded="false"
   >
@@ -49,12 +49,27 @@ const navLinks = [
 
   <nav
     id="menu-panel"
-    class="hidden absolute right-0 mt-3 w-56 bg-slate-900/95 border border-slate-800 rounded-2xl p-3 shadow-2xl backdrop-blur-xl space-y-1 text-sm font-medium"
+    class="hidden absolute right-0 mt-3 w-60 bg-navy-900/95 border border-navy-800 rounded-2xl p-3 shadow-2xl backdrop-blur-xl space-y-1 text-sm font-medium"
   >
+    <a
+      href="/"
+      class="flex items-center gap-3 px-2.5 pb-2.5 mb-1.5 border-b border-navy-800/80 rounded-t-xl hover:opacity-90 transition"
+    >
+      <div class="w-12 h-8 shrink-0 overflow-hidden rounded-lg border border-navy-700/60 bg-cream">
+        <img
+          src="/assets/aistudio/igotsidetrackded_detour_loop_1798484214412_cb17f938.jpg"
+          alt="igotsidetrackded logo"
+          class="w-full h-full object-cover scale-125"
+        />
+      </div>
+      <span class="text-xs font-semibold tracking-tight text-cream truncate">
+        schauermayhew.com
+      </span>
+    </a>
     {navLinks.map((link) => (
       <a
         href={link.href}
-        class="block px-4 py-2.5 rounded-xl text-slate-300 hover:text-white hover:bg-slate-800/80 transition"
+        class="block px-4 py-2.5 rounded-xl text-cream-muted hover:text-cream hover:bg-navy-800/80 transition"
       >
         {link.label}
       </a>

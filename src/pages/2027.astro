@@ -217,6 +217,7 @@ const totalItems = categories.reduce((sum, cat) => sum + cat.items.length, 0);
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
     <title>27 for 2027 — Bryan Schauer</title>
     <!-- Prevent theme flash before first paint -->
     <script is:inline>
@@ -233,7 +234,7 @@ const totalItems = categories.reduce((sum, cat) => sum + cat.items.length, 0);
       })();
     </script>
   </head>
-  <body class="bg-zinc-50 text-zinc-900 dark:bg-zinc-950 dark:text-zinc-100 antialiased transition-colors duration-200 selection:bg-emerald-500/20">
+  <body class="bg-cream-soft text-zinc-900 dark:bg-navy-950 dark:text-cream antialiased transition-colors duration-200 selection:bg-coral-500/25">
     <Navbar />
     <main
       id="tracker-app"
@@ -245,16 +246,16 @@ const totalItems = categories.reduce((sum, cat) => sum + cat.items.length, 0);
       <div class="mb-6">
         <a
           href="/"
-          class="inline-flex items-center text-sm font-medium text-emerald-600 hover:text-emerald-500 dark:text-emerald-400 dark:hover:text-emerald-300 transition"
+          class="inline-flex items-center text-sm font-medium text-coral-600 hover:text-coral-500 dark:text-coral-400 dark:hover:text-coral-300 transition"
         >
           ← Back to main site
         </a>
       </div>
 
       <!-- Header & Controls -->
-      <header class="mb-10 flex flex-col gap-4 border-b border-zinc-200 pb-8 dark:border-zinc-800 sm:flex-row sm:items-end sm:justify-between">
+      <header class="mb-10 flex flex-col gap-4 border-b border-zinc-200 pb-8 dark:border-navy-800 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <p class="font-mono text-xs uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
+          <p class="font-mono text-xs uppercase tracking-widest text-zinc-500 dark:text-cream-muted/75">
             Annual Ledger
           </p>
           <h1 class="mt-1 text-3xl font-bold tracking-tight sm:text-4xl">
@@ -267,7 +268,7 @@ const totalItems = categories.reduce((sum, cat) => sum + cat.items.length, 0);
           <span
             id="sync-status"
             aria-live="polite"
-            class="inline-flex items-center gap-1.5 rounded-full border border-zinc-200 bg-white px-3 py-1 font-mono text-xs text-zinc-600 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400"
+            class="inline-flex items-center gap-1.5 rounded-full border border-zinc-200 bg-white px-3 py-1 font-mono text-xs text-zinc-600 dark:border-navy-800 dark:bg-navy-900 dark:text-cream-muted/75"
           >
             <span id="sync-dot" class="h-2 w-2 rounded-full bg-zinc-400"></span>
             <span id="sync-label">Loading...</span>
@@ -277,7 +278,7 @@ const totalItems = categories.reduce((sum, cat) => sum + cat.items.length, 0);
           <button
             id="auth-btn"
             type="button"
-            class="rounded-lg border border-zinc-300 bg-white px-3 py-1.5 text-xs font-medium text-zinc-700 transition hover:bg-zinc-100 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:bg-zinc-800"
+            class="rounded-lg border border-zinc-300 bg-white px-3 py-1.5 text-xs font-medium text-zinc-700 transition hover:bg-zinc-100 dark:border-navy-700 dark:bg-navy-900 dark:text-cream dark:hover:bg-navy-800"
           >
             Unlock to Edit
           </button>
@@ -288,7 +289,7 @@ const totalItems = categories.reduce((sum, cat) => sum + cat.items.length, 0);
             type="button"
             aria-label="Toggle dark mode"
             aria-pressed="false"
-            class="inline-flex items-center justify-center rounded-lg border border-zinc-300 bg-white p-1.5 text-zinc-700 transition hover:bg-zinc-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:bg-zinc-800"
+            class="inline-flex items-center justify-center rounded-lg border border-zinc-300 bg-white p-1.5 text-zinc-700 transition hover:bg-zinc-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-coral-500 dark:border-navy-700 dark:bg-navy-900 dark:text-cream dark:hover:bg-navy-800"
           >
             <!-- Sun Icon (shown in dark mode) -->
             <svg
@@ -333,16 +334,16 @@ const totalItems = categories.reduce((sum, cat) => sum + cat.items.length, 0);
       <!-- Token Input Drawer (Hidden by default) -->
       <div
         id="token-drawer"
-        class="mb-8 hidden rounded-xl border border-zinc-200 bg-white p-4 shadow-sm dark:border-zinc-800 dark:bg-zinc-900"
+        class="mb-8 hidden rounded-xl border border-zinc-200 bg-white p-4 shadow-sm dark:border-navy-800 dark:bg-navy-900"
       >
         <label
           for="pat-input"
-          class="block text-xs font-medium text-zinc-700 dark:text-zinc-300"
+          class="block text-xs font-medium text-zinc-700 dark:text-cream-muted"
         >
           GitHub Fine-Grained Personal Access Token (Gists read/write scope
           only)
         </label>
-        <p class="mt-0.5 text-xs text-zinc-500 dark:text-zinc-400">
+        <p class="mt-0.5 text-xs text-zinc-500 dark:text-cream-muted/75">
           Defaults to <code class="font-mono">sessionStorage</code> (cleared
           when tab closes). Never committed to git.
         </p>
@@ -352,28 +353,28 @@ const totalItems = categories.reduce((sum, cat) => sum + cat.items.length, 0);
             type="password"
             autocomplete="off"
             placeholder="github_pat_..."
-            class="flex-1 rounded-lg border border-zinc-300 bg-zinc-50 px-3 py-1.5 font-mono text-xs text-zinc-900 focus:border-emerald-500 focus:outline-none dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-100"
+            class="flex-1 rounded-lg border border-zinc-300 bg-cream-soft px-3 py-1.5 font-mono text-xs text-zinc-900 focus:border-coral-500 focus:outline-none dark:border-navy-700 dark:bg-navy-950 dark:text-cream"
           />
           <button
             id="save-token-btn"
             type="button"
-            class="rounded-lg bg-emerald-600 px-4 py-1.5 text-xs font-medium text-white transition hover:bg-emerald-500"
+            class="rounded-lg bg-coral-500 px-4 py-1.5 text-xs font-semibold text-navy-950 transition hover:bg-coral-400"
           >
             Save
           </button>
           <button
             id="cancel-token-btn"
             type="button"
-            class="rounded-lg border border-zinc-300 px-3 py-1.5 text-xs font-medium text-zinc-600 hover:bg-zinc-100 dark:border-zinc-700 dark:text-zinc-400 dark:hover:bg-zinc-800"
+            class="rounded-lg border border-zinc-300 px-3 py-1.5 text-xs font-medium text-zinc-600 hover:bg-zinc-100 dark:border-navy-700 dark:text-cream-muted/75 dark:hover:bg-navy-800"
           >
             Cancel
           </button>
         </div>
-        <label class="mt-2.5 inline-flex cursor-pointer items-center gap-2 text-xs text-zinc-600 dark:text-zinc-400">
+        <label class="mt-2.5 inline-flex cursor-pointer items-center gap-2 text-xs text-zinc-600 dark:text-cream-muted/75">
           <input
             id="persist-token-cb"
             type="checkbox"
-            class="h-3.5 w-3.5 rounded border-zinc-300 text-emerald-600 focus:ring-emerald-500 dark:border-zinc-700 dark:bg-zinc-950"
+            class="h-3.5 w-3.5 rounded border-zinc-300 accent-coral-500 text-coral-500 focus:ring-coral-500 dark:border-navy-700 dark:bg-navy-950"
           />
           <span>
             Remember token in <code class="font-mono">localStorage</code> on
@@ -383,46 +384,46 @@ const totalItems = categories.reduce((sum, cat) => sum + cat.items.length, 0);
       </div>
 
       <!-- Overall Progress & Filter Bar -->
-      <section class="mb-10 rounded-xl border border-zinc-200 bg-white p-5 shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
+      <section class="mb-10 rounded-xl border border-zinc-200 bg-white p-5 shadow-sm dark:border-navy-800 dark:bg-navy-900">
         <div class="flex items-center justify-between text-sm">
-          <span class="font-medium text-zinc-700 dark:text-zinc-300">
+          <span class="font-medium text-zinc-700 dark:text-cream-muted">
             Overall Progress
           </span>
           <span
             id="overall-count"
-            class="font-mono text-xs font-semibold text-emerald-600 dark:text-emerald-400"
+            class="font-mono text-xs font-semibold text-coral-600 dark:text-coral-400"
           >
             0 / {totalItems} (0%)
           </span>
         </div>
-        <div class="mt-2.5 h-2.5 w-full overflow-hidden rounded-full bg-zinc-100 dark:bg-zinc-800">
+        <div class="mt-2.5 h-2.5 w-full overflow-hidden rounded-full bg-zinc-100 dark:bg-navy-800">
           <div
             id="overall-bar"
-            class="h-full rounded-full bg-emerald-500 transition-all duration-300"
+            class="h-full rounded-full bg-coral-500 transition-all duration-300"
             style="width: 0%"
           ></div>
         </div>
 
-        <div class="mt-4 flex items-center justify-between border-t border-zinc-100 pt-4 dark:border-zinc-800">
+        <div class="mt-4 flex items-center justify-between border-t border-zinc-100 pt-4 dark:border-navy-800">
           <div class="flex gap-1.5" role="group" aria-label="Filter goals">
             <button
               data-filter="all"
               aria-pressed="true"
-              class="filter-btn rounded-md bg-zinc-900 px-2.5 py-1 text-xs font-medium text-white dark:bg-zinc-100 dark:text-zinc-900"
+              class="filter-btn rounded-md bg-navy-900 px-2.5 py-1 text-xs font-medium text-white dark:bg-cream dark:text-navy-950"
             >
               All
             </button>
             <button
               data-filter="remaining"
               aria-pressed="false"
-              class="filter-btn rounded-md px-2.5 py-1 text-xs font-medium text-zinc-600 hover:bg-zinc-100 dark:text-zinc-400 dark:hover:bg-zinc-800"
+              class="filter-btn rounded-md px-2.5 py-1 text-xs font-medium text-zinc-600 hover:bg-zinc-100 dark:text-cream-muted/75 dark:hover:bg-navy-800"
             >
               Remaining
             </button>
             <button
               data-filter="completed"
               aria-pressed="false"
-              class="filter-btn rounded-md px-2.5 py-1 text-xs font-medium text-zinc-600 hover:bg-zinc-100 dark:text-zinc-400 dark:hover:bg-zinc-800"
+              class="filter-btn rounded-md px-2.5 py-1 text-xs font-medium text-zinc-600 hover:bg-zinc-100 dark:text-cream-muted/75 dark:hover:bg-navy-800"
             >
               Completed
             </button>
@@ -438,31 +439,31 @@ const totalItems = categories.reduce((sum, cat) => sum + cat.items.length, 0);
         {categories.map((cat) => (
           <section data-category={cat.id} class="category-section">
             <div class="mb-3 flex items-baseline justify-between">
-              <h2 class="text-lg font-semibold tracking-tight text-zinc-900 dark:text-zinc-100">
+              <h2 class="text-lg font-semibold tracking-tight text-zinc-900 dark:text-cream">
                 {cat.title}
               </h2>
               <span
                 data-cat-progress={cat.id}
-                class="font-mono text-xs text-zinc-500 dark:text-zinc-400"
+                class="font-mono text-xs text-zinc-500 dark:text-cream-muted/75"
               >
                 0/{cat.items.length}
               </span>
             </div>
 
-            <ul class="divide-y divide-zinc-200 overflow-hidden rounded-xl border border-zinc-200 bg-white dark:divide-zinc-800 dark:border-zinc-800 dark:bg-zinc-900">
+            <ul class="divide-y divide-zinc-200 overflow-hidden rounded-xl border border-zinc-200 bg-white dark:divide-navy-800 dark:border-navy-800 dark:bg-navy-900">
               {cat.items.map((item) => (
                 <li
                   data-item-id={item.id}
                   data-cat-id={cat.id}
                   data-target={item.target ?? 1}
-                  class="goal-row group flex items-start gap-3.5 p-4 transition hover:bg-zinc-50/80 dark:hover:bg-zinc-800/40"
+                  class="goal-row group flex items-start gap-3.5 p-4 transition hover:bg-cream-soft/80 dark:hover:bg-navy-800/40"
                 >
                   {item.target ? (
                     <>
                       <span
                         data-step-badge={item.id}
                         aria-hidden="true"
-                        class="mt-1 inline-flex h-4 w-4 shrink-0 items-center justify-center rounded border border-zinc-300 bg-zinc-50 text-white transition dark:border-zinc-700 dark:bg-zinc-950"
+                        class="mt-1 inline-flex h-4 w-4 shrink-0 items-center justify-center rounded border border-zinc-300 bg-cream-soft text-white transition dark:border-navy-700 dark:bg-navy-950"
                       >
                         <svg
                           class="hidden h-3 w-3"
@@ -481,35 +482,35 @@ const totalItems = categories.reduce((sum, cat) => sum + cat.items.length, 0);
                           <span class="font-mono text-xs text-zinc-400">
                             {String(item.id).padStart(2, "0")}.
                           </span>
-                          <span class="goal-title text-sm font-medium text-zinc-900 transition dark:text-zinc-100">
+                          <span class="goal-title text-sm font-medium text-zinc-900 transition dark:text-cream">
                             {item.title}
                           </span>
                         </div>
-                        <p class="mt-1 pl-6 text-xs leading-relaxed text-zinc-500 dark:text-zinc-400">
+                        <p class="mt-1 pl-6 text-xs leading-relaxed text-zinc-500 dark:text-cream-muted/75">
                           {item.desc}
                         </p>
                         <div class="mt-2.5 flex items-center gap-3 pl-6">
-                          <div class="h-1.5 flex-1 overflow-hidden rounded-full bg-zinc-100 dark:bg-zinc-800">
+                          <div class="h-1.5 flex-1 overflow-hidden rounded-full bg-zinc-100 dark:bg-navy-800">
                             <div
                               data-item-bar={item.id}
-                              class="h-full rounded-full bg-emerald-500 transition-all duration-300"
+                              class="h-full rounded-full bg-coral-500 transition-all duration-300"
                               style="width: 0%"
                             ></div>
                           </div>
-                          <div class="inline-flex items-center gap-1 rounded-lg border border-zinc-200 bg-zinc-50 p-0.5 dark:border-zinc-700 dark:bg-zinc-950">
+                          <div class="inline-flex items-center gap-1 rounded-lg border border-zinc-200 bg-cream-soft p-0.5 dark:border-navy-700 dark:bg-navy-950">
                             <button
                               type="button"
                               data-step-btn={item.id}
                               data-step-delta="-1"
                               aria-label={`Decrease ${item.unit || "count"} for item ${item.id}`}
                               disabled
-                              class="inline-flex h-5 w-5 items-center justify-center rounded text-xs font-semibold text-zinc-600 transition hover:bg-zinc-200 disabled:cursor-default disabled:opacity-40 disabled:hover:bg-transparent dark:text-zinc-300 dark:hover:bg-zinc-800"
+                              class="inline-flex h-5 w-5 items-center justify-center rounded text-xs font-semibold text-zinc-600 transition hover:bg-zinc-200 disabled:cursor-default disabled:opacity-40 disabled:hover:bg-transparent dark:text-cream-muted dark:hover:bg-navy-800"
                             >
                               −
                             </button>
                             <span
                               data-step-count={item.id}
-                              class="min-w-[3.25rem] text-center font-mono text-xs font-medium text-zinc-700 dark:text-zinc-300"
+                              class="min-w-[3.25rem] text-center font-mono text-xs font-medium text-zinc-700 dark:text-cream-muted"
                             >
                               0 / {item.target}
                             </span>
@@ -519,7 +520,7 @@ const totalItems = categories.reduce((sum, cat) => sum + cat.items.length, 0);
                               data-step-delta="1"
                               aria-label={`Increase ${item.unit || "count"} for item ${item.id}`}
                               disabled
-                              class="inline-flex h-5 w-5 items-center justify-center rounded text-xs font-semibold text-zinc-600 transition hover:bg-zinc-200 disabled:cursor-default disabled:opacity-40 disabled:hover:bg-transparent dark:text-zinc-300 dark:hover:bg-zinc-800"
+                              class="inline-flex h-5 w-5 items-center justify-center rounded text-xs font-semibold text-zinc-600 transition hover:bg-zinc-200 disabled:cursor-default disabled:opacity-40 disabled:hover:bg-transparent dark:text-cream-muted dark:hover:bg-navy-800"
                             >
                               +
                             </button>
@@ -534,7 +535,7 @@ const totalItems = categories.reduce((sum, cat) => sum + cat.items.length, 0);
                         id={`goal-${item.id}`}
                         data-goal-checkbox={item.id}
                         disabled
-                        class="mt-1 h-4 w-4 cursor-pointer rounded border-zinc-300 text-emerald-600 focus:ring-emerald-500 disabled:cursor-default disabled:opacity-60 dark:border-zinc-700 dark:bg-zinc-950"
+                        class="mt-1 h-4 w-4 cursor-pointer rounded border-zinc-300 accent-coral-500 text-coral-500 focus:ring-coral-500 disabled:cursor-default disabled:opacity-60 dark:border-navy-700 dark:bg-navy-950"
                       />
                       <label
                         for={`goal-${item.id}`}
@@ -544,11 +545,11 @@ const totalItems = categories.reduce((sum, cat) => sum + cat.items.length, 0);
                           <span class="font-mono text-xs text-zinc-400">
                             {String(item.id).padStart(2, "0")}.
                           </span>
-                          <span class="goal-title text-sm font-medium text-zinc-900 transition dark:text-zinc-100">
+                          <span class="goal-title text-sm font-medium text-zinc-900 transition dark:text-cream">
                             {item.title}
                           </span>
                         </div>
-                        <p class="mt-1 pl-6 text-xs leading-relaxed text-zinc-500 dark:text-zinc-400">
+                        <p class="mt-1 pl-6 text-xs leading-relaxed text-zinc-500 dark:text-cream-muted/75">
                           {item.desc}
                         </p>
                       </label>
@@ -736,12 +737,12 @@ const totalItems = categories.reduce((sum, cat) => sum + cat.items.length, 0);
               bar.style.width = `${itemPct}%`;
             }
             if (badge && checkIcon) {
-              badge.classList.toggle("bg-emerald-600", isDone);
-              badge.classList.toggle("border-emerald-600", isDone);
-              badge.classList.toggle("dark:bg-emerald-600", isDone);
-              badge.classList.toggle("dark:border-emerald-600", isDone);
-              badge.classList.toggle("bg-zinc-50", !isDone);
-              badge.classList.toggle("dark:bg-zinc-950", !isDone);
+              badge.classList.toggle("bg-coral-600", isDone);
+              badge.classList.toggle("border-coral-600", isDone);
+              badge.classList.toggle("dark:bg-coral-600", isDone);
+              badge.classList.toggle("dark:border-coral-600", isDone);
+              badge.classList.toggle("bg-cream-soft", !isDone);
+              badge.classList.toggle("dark:bg-navy-950", !isDone);
               checkIcon.classList.toggle("hidden", !isDone);
             }
           } else {
@@ -755,13 +756,13 @@ const totalItems = categories.reduce((sum, cat) => sum + cat.items.length, 0);
             title.classList.add(
               "line-through",
               "text-zinc-400",
-              "dark:text-zinc-500",
+              "dark:text-cream-muted/60",
             );
           } else {
             title.classList.remove(
               "line-through",
               "text-zinc-400",
-              "dark:text-zinc-500",
+              "dark:text-cream-muted/60",
             );
           }
 
@@ -970,8 +971,8 @@ const totalItems = categories.reduce((sum, cat) => sum + cat.items.length, 0);
                 const isActive = b === btn;
                 b.setAttribute("aria-pressed", String(isActive));
                 b.className = isActive
-                  ? "filter-btn rounded-md bg-zinc-900 px-2.5 py-1 text-xs font-medium text-white dark:bg-zinc-100 dark:text-zinc-900"
-                  : "filter-btn rounded-md px-2.5 py-1 text-xs font-medium text-zinc-600 hover:bg-zinc-100 dark:text-zinc-400 dark:hover:bg-zinc-800";
+                  ? "filter-btn rounded-md bg-navy-900 px-2.5 py-1 text-xs font-medium text-white dark:bg-cream dark:text-navy-950"
+                  : "filter-btn rounded-md px-2.5 py-1 text-xs font-medium text-zinc-600 hover:bg-zinc-100 dark:text-cream-muted/75 dark:hover:bg-navy-800";
               });
             renderState();
           });
